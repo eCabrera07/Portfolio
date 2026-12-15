@@ -2,8 +2,6 @@
 import { ArrowUpRight, CirclePlay, Github, Minus, Plus } from "lucide-react";
 import type { Project } from "@/data/projects";
 
-const NUMBER_OPACITIES = [0.3, 0.18, 0.12, 0.06];
-
 interface ProjectRowProps {
   project: Project;
   index: number;
@@ -13,14 +11,13 @@ interface ProjectRowProps {
 
 export function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
   const projectNumber = String(index + 1).padStart(2, "0");
-  const numberOpacity = NUMBER_OPACITIES[index] ?? 0.06;
 
   return (
     <div
-      className={`border-t transition-colors duration-300 ${
+      className={`mb-3 rounded-xl border bg-card/50 px-4 md:px-6 transition-colors duration-300 ${
         isOpen
           ? "border-primary/35 bg-gradient-to-br from-primary/10 to-accent/5 rounded-b-lg"
-          : "border-white/[0.08] hover:border-stardust/20"
+          : "border-white/[0.08] hover:border-stardust/45 hover:bg-primary/10"
       }`}
     >
       <button
@@ -31,17 +28,17 @@ export function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps
       >
         <span
           className="font-mono text-2xl font-black leading-none shrink-0 transition-all duration-300"
-          style={{ color: `oklch(0.72 0.22 295 / ${isOpen ? 0.45 : numberOpacity})` }}
+          style={{ color: `oklch(0.72 0.22 295 / ${isOpen ? 1 : 0.85})` }}
         >
           {projectNumber}
         </span>
 
         <div className="flex-1 min-w-0">
-          <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-stardust/55 mb-1">
+          <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-stardust/85 mb-1">
             {project.eyebrow} · {project.year}
           </p>
           <p
-            className={`text-base font-bold leading-tight transition-colors duration-200 ${
+            className={`text-xl font-bold leading-tight transition-colors duration-200 ${
               isOpen ? "text-stardust" : "text-foreground group-hover:text-stardust"
             }`}
           >
